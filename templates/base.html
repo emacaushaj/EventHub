@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EventHub{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="/">
+                <span class="brand-mark" aria-hidden="true">EH</span>
+                <span class="brand-text">
+                    <span class="brand-name">EventHub</span>
+                    <span class="brand-tagline">University Events</span>
+                </span>
+            </a>
+
+            <!-- Placeholder paths until Flask routes are implemented. -->
+            <input class="nav-toggle" type="checkbox" id="nav-toggle">
+            <label class="nav-toggle-label" for="nav-toggle">
+                <span class="visually-hidden">Open menu</span>
+                <span class="nav-toggle-icon" aria-hidden="true"></span>
+            </label>
+
+            <nav class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/events">Events</a></li>
+                    <li><a href="/login">Login</a></li>
+                    <li><a class="btn btn-primary" href="/register">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>EventHub &mdash; University event management and registration.</p>
+        </div>
+    </footer>
+</body>
+</html>
