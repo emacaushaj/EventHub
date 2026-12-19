@@ -1,0 +1,226 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | EventHub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Your campus.<br>Your next experience.</h1>
+
+        <p>
+            Discover and register for university events, from
+            academic talks and workshops to club activities
+            and campus celebrations.
+        </p>
+
+        <a href="/events" class="hero-button">
+            Browse events <span aria-hidden="true">→</span>
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="{{ url_for('static', filename='images/campus.jpg') }}"
+            alt="University students spending time together on campus">
+    </div>
+</section>
+
+<!-- Upcoming Events Section -->
+<section class="upcoming-events">
+
+    <div class="section-heading">
+        <div>
+            <h2>Upcoming Events</h2>
+            <p>Don't miss what's happening on campus.</p>
+        </div>
+
+        <a href="/events" class="view-all">
+            View all events <span aria-hidden="true">→</span>
+        </a>
+    </div>
+
+    <p class="demo-note">Example events for design preview.</p>
+
+    <div class="events-grid">
+
+        <!-- Academic Event -->
+        <article class="event-card">
+            <img
+                class="event-image"
+                src="{{ url_for('static', filename='images/academic.jpg') }}"
+                alt="Students attending an academic presentation"
+                loading="lazy">
+
+            <div class="event-content">
+
+                <div class="event-meta">
+                    <span class="event-category academic">
+                        Academic
+                    </span>
+
+                    <time datetime="2027-01-12">
+                        Jan 12, 2027
+                    </time>
+                </div>
+
+                <h3>AI in Everyday Life</h3>
+
+                <p class="event-location">
+                    Main Auditorium
+                </p>
+
+            </div>
+        </article>
+
+        <!-- Campus Life Event -->
+        <article class="event-card">
+            <img
+                class="event-image"
+                src="{{ url_for('static', filename='images/student-clubs.jpg') }}"
+                alt="University student clubs fair"
+                loading="lazy">
+
+            <div class="event-content">
+
+                <div class="event-meta">
+                    <span class="event-category campus-life">
+                        Campus Life
+                    </span>
+
+                    <time datetime="2027-01-18">
+                        Jan 18, 2027
+                    </time>
+                </div>
+
+                <h3>Student Clubs Fair</h3>
+
+                <p class="event-location">
+                    Campus Square
+                </p>
+
+            </div>
+        </article>
+
+        <!-- Sports Event -->
+        <article class="event-card">
+            <img
+                class="event-image"
+                src="{{ url_for('static', filename='images/sports.jpg') }}"
+                alt="University students playing football"
+                loading="lazy">
+
+            <div class="event-content">
+
+                <div class="event-meta">
+                    <span class="event-category sports">
+                        Sports
+                    </span>
+
+                    <time datetime="2027-01-22">
+                        Jan 22, 2027
+                    </time>
+                </div>
+
+                <h3>Inter-Faculty Football Cup</h3>
+
+                <p class="event-location">
+                    University Sports Field
+                </p>
+
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- How EventHub Works -->
+<section class="how-it-works">
+
+    <div class="how-heading">
+        <h2>How EventHub Works</h2>
+        <p>A simple way to take part in university life.</p>
+    </div>
+
+    <div class="steps-grid">
+
+        <!-- Step One -->
+        <div class="step">
+
+            <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                    <path d="M16 3v4M8 3v4M3 10h18"/>
+                </svg>
+            </div>
+
+            <div class="step-content">
+                <h3>Discover Events</h3>
+                <p>
+                    Explore upcoming academic, social,
+                    and sports events on campus.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Step Two -->
+        <div class="step">
+
+            <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                    <path d="M19 8v6M16 11h6"/>
+                </svg>
+            </div>
+
+            <div class="step-content">
+                <h3>Register</h3>
+                <p>
+                    Create an account and sign up
+                    for the events you like.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Step Three -->
+        <div class="step">
+
+            <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                    <path d="M3 8a3 3 0 0 0 0 6M21 8a3 3 0 0 1 0 6"/>
+                    <path d="M1 21v-2a5 5 0 0 1 2-4M23 21v-2a5 5 0 0 0-2-4"/>
+                </svg>
+            </div>
+
+            <div class="step-content">
+                <h3>Participate</h3>
+                <p>
+                    Show up, get involved, and make
+                    the most of campus life.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
