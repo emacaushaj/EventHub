@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Register | EventHub{% endblock %}
+
+{% block content %}
+<section class="auth-card" aria-labelledby="register-heading">
+    <h1 id="register-heading">Register</h1>
+    <p class="auth-intro">Create an account to browse events or organize university activities.</p>
+
+    {# Field names and role values are provisional until the backend register route is agreed. #}
+    <form class="auth-form" method="post" action="/register">
+        <div class="form-field">
+            <label for="full-name">Full name</label>
+            <input type="text" id="full-name" name="full_name" autocomplete="name" required>
+        </div>
+
+        <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="form-field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" required>
+        </div>
+
+        <div class="form-field">
+            <label for="confirm-password">Confirm password</label>
+            <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" required>
+        </div>
+
+        <fieldset class="role-fieldset">
+            <legend>Role</legend>
+            <div class="role-options">
+                <label class="role-option">
+                    <input type="radio" name="role" value="participant" required>
+                    Participant
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="organizer">
+                    Organizer
+                </label>
+            </div>
+        </fieldset>
+
+        <button class="btn btn-primary" type="submit">Register</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="/login">Login</a></p>
+</section>
+{% endblock %}
