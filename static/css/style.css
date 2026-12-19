@@ -353,3 +353,115 @@ p {
         width: 100%;
     }
 }
+
+/* Authentication forms */
+
+.auth-card {
+    width: min(100%, 28rem);
+    margin-inline: auto;
+    padding: var(--space-xl) var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.auth-intro,
+.auth-switch {
+    color: var(--color-text-muted);
+}
+
+.auth-switch {
+    margin: var(--space-lg) 0 0;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.form-field label,
+.role-fieldset legend {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.form-field input:focus-visible,
+.role-option:has(input:focus-visible),
+.auth-form .btn:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.form-field input:focus-visible {
+    border-color: var(--color-primary);
+}
+
+.auth-form .btn {
+    width: 100%;
+    margin-top: var(--space-xs);
+    padding: 0.6rem 0.9rem;
+    font-size: var(--font-size-base);
+}
+
+.role-fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.role-fieldset legend {
+    margin-bottom: var(--space-xs);
+}
+
+.role-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+}
+
+.role-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    color: var(--color-text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.role-option:has(input:checked) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: var(--space-lg) var(--space-md);
+    }
+
+    .role-options {
+        grid-template-columns: 1fr;
+    }
+}
