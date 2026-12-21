@@ -13,7 +13,7 @@
 
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="/">
+            <a class="brand" href="{{ url_for('home') }}">
                 <span class="brand-mark" aria-hidden="true">EH</span>
                 <span class="brand-text">
                     <span class="brand-name">EventHub</span>
@@ -21,7 +21,6 @@
                 </span>
             </a>
 
-            <!-- Placeholder paths until Flask routes are implemented. -->
             <input class="nav-toggle" type="checkbox" id="nav-toggle">
             <label class="nav-toggle-label" for="nav-toggle">
                 <span class="visually-hidden">Open menu</span>
@@ -30,10 +29,41 @@
 
             <nav class="site-nav" aria-label="Main">
                 <ul class="nav-list">
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/events">Events</a></li>
-                    <li><a href="/login">Login</a></li>
-                    <li><a class="btn btn-primary" href="/register">Register</a></li>
+                    <li>
+                        <a href="{{ url_for('home') }}">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="/events">Events</a>
+                    </li>
+
+                    {% if session.get("user_id") %}
+                        <li>
+                            <span class="nav-user">
+                                Hi, {{ session.get("full_name") }}
+                            </span>
+                        </li>
+
+                        <li>
+                            <form method="post" action="{{ url_for('logout') }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                <button class="btn btn-primary" type="submit">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li>
+                            <a href="{{ url_for('login') }}">Login</a>
+                        </li>
+
+                        <li>
+                            <a class="btn btn-primary" href="{{ url_for('register') }}">
+                                Register
+                            </a>
+                        </li>
+                    {% endif %}
                 </ul>
             </nav>
         </div>

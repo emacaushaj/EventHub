@@ -7,8 +7,23 @@
     <h1 id="login-heading">Login</h1>
     <p class="auth-intro">Sign in with the email and password for your EventHub account.</p>
 
-    {# Field names are provisional until the backend login route is agreed. #}
-    <form class="auth-form" method="post" action="/login">
+    {% with messages = get_flashed_messages(category_filter=["success"]) %}
+        {% for message in messages %}
+            <div class="auth-success" role="status">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if error %}
+        <div class="auth-error" role="alert">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form class="auth-form" method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
         <div class="form-field">
             <label for="email">Email</label>
             <input type="email" id="email" name="email" autocomplete="email" required>
@@ -22,6 +37,9 @@
         <button class="btn btn-primary" type="submit">Login</button>
     </form>
 
-    <p class="auth-switch">Need an account? <a href="/register">Register</a></p>
+    <p class="auth-switch">
+        Need an account?
+        <a href="{{ url_for('register') }}">Register</a>
+    </p>
 </section>
 {% endblock %}
