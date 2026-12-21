@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local SQLite database
+eventhub.db
+eventhub.db-journal
+eventhub.db-wal
+eventhub.db-shm
