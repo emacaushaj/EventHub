@@ -1,0 +1,352 @@
+
+{% extends "base.html" %}
+
+{% block title %}Explore Events | EventHub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/events.css') }}">
+<script src="{{ url_for('static', filename='js/events.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+
+<div class="events-page">
+
+    <!-- Page introduction -->
+    <section class="events-hero">
+        <div class="events-hero-content">
+
+            <span class="events-eyebrow">
+                EXPLORE YOUR CAMPUS
+            </span>
+
+            <h1>Discover Campus Events</h1>
+
+            <p>
+                Find your next experience. Explore academic talks,
+                workshops, student activities and sports events.
+            </p>
+
+            <div class="events-search">
+                <label for="event-search" class="visually-hidden">
+                    Search events
+                </label>
+
+                <svg class="search-icon"
+                     width="22"
+                     height="22"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path>
+                </svg>
+
+                <input
+                    type="search"
+                    id="event-search"
+                    placeholder="Search by event name or location..."
+                    autocomplete="off"
+                >
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Event categories -->
+    <section class="events-directory"
+             aria-labelledby="events-heading">
+
+        <div class="events-filters"
+             role="group"
+             aria-label="Filter events by category">
+
+            <button type="button"
+                    class="filter-button active"
+                    data-category="all"
+                    aria-pressed="true">
+                All Events
+            </button>
+
+            <button type="button"
+                    class="filter-button"
+                    data-category="academic"
+                    aria-pressed="false">
+                Academic
+            </button>
+
+            <button type="button"
+                    class="filter-button"
+                    data-category="workshops"
+                    aria-pressed="false">
+                Workshops
+            </button>
+
+            <button type="button"
+                    class="filter-button"
+                    data-category="campus-life"
+                    aria-pressed="false">
+                Campus Life
+            </button>
+
+            <button type="button"
+                    class="filter-button"
+                    data-category="sports"
+                    aria-pressed="false">
+                Sports
+            </button>
+
+        </div>
+
+        <!-- Section heading -->
+        <div class="events-section-heading">
+
+            <div>
+                <h2 id="events-heading">Upcoming Events</h2>
+                <p>Discover what's happening around campus.</p>
+            </div>
+
+            <span id="event-count"
+                  class="event-count"
+                  role="status">
+                3 events found
+            </span>
+
+        </div>
+
+        <p class="events-demo-note">
+            Example events for design preview.
+        </p>
+
+        <!-- Event cards -->
+        <div class="directory-grid" id="events-grid">
+
+            <!-- Academic event -->
+            <article class="directory-card"
+                     data-category="academic">
+
+                <div class="directory-card-image">
+
+                    <img
+                        src="{{ url_for('static', filename='images/academic.jpg') }}"
+                        alt="Audience attending a university lecture"
+                        loading="lazy"
+                    >
+
+                    <span class="directory-category academic">
+                        Academic
+                    </span>
+
+                </div>
+
+                <div class="directory-card-content">
+
+                    <time class="directory-date"
+                          datetime="2027-01-12">
+                        January 12, 2027
+                    </time>
+
+                    <h3>AI in Everyday Life</h3>
+
+                    <p class="directory-description">
+                        Explore how artificial intelligence is
+                        transforming education, technology and
+                        everyday experiences.
+                    </p>
+
+                    <div class="directory-location">
+                        <svg width="18"
+                             height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             aria-hidden="true">
+                            <path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+
+                        <span>Main Auditorium</span>
+                    </div>
+
+                    <button type="button"
+                            class="directory-details-button"
+                            disabled>
+                        View Details
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- Campus life event -->
+            <article class="directory-card"
+                     data-category="campus-life">
+
+                <div class="directory-card-image">
+
+                    <img
+                        src="{{ url_for('static', filename='images/student-clubs.jpg') }}"
+                        alt="People gathering at an outdoor event"
+                        loading="lazy"
+                    >
+
+                    <span class="directory-category campus-life">
+                        Campus Life
+                    </span>
+
+                </div>
+
+                <div class="directory-card-content">
+
+                    <time class="directory-date"
+                          datetime="2027-01-18">
+                        January 18, 2027
+                    </time>
+
+                    <h3>Student Clubs Fair</h3>
+
+                    <p class="directory-description">
+                        Meet student organizations, discover new
+                        interests and become part of your campus
+                        community.
+                    </p>
+
+                    <div class="directory-location">
+
+                        <svg width="18"
+                             height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             aria-hidden="true">
+                            <path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+
+                        <span>Campus Square</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="directory-details-button"
+                            disabled>
+                        View Details
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- Sports event -->
+            <article class="directory-card"
+                     data-category="sports">
+
+                <div class="directory-card-image">
+
+                    <img
+                        src="{{ url_for('static', filename='images/sports.jpg') }}"
+                        alt="Football players on a sports field"
+                        loading="lazy"
+                    >
+
+                    <span class="directory-category sports">
+                        Sports
+                    </span>
+
+                </div>
+
+                <div class="directory-card-content">
+
+                    <time class="directory-date"
+                          datetime="2027-01-22">
+                        January 22, 2027
+                    </time>
+
+                    <h3>Inter-Faculty Football Cup</h3>
+
+                    <p class="directory-description">
+                        Support your faculty, enjoy friendly
+                        competition and celebrate teamwork at
+                        our campus football tournament.
+                    </p>
+
+                    <div class="directory-location">
+
+                        <svg width="18"
+                             height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             aria-hidden="true">
+                            <path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+
+                        <span>University Sports Field</span>
+
+                    </div>
+
+                    <button type="button"
+                            class="directory-details-button"
+                            disabled>
+                        View Details
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- Empty search results -->
+        <div class="events-empty"
+             id="events-empty"
+             hidden>
+
+            <div class="empty-icon" aria-hidden="true">
+
+                <svg width="40"
+                     height="40"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path>
+                </svg>
+
+            </div>
+
+            <h3>No events found</h3>
+
+            <p>
+                Try a different search term or select another category.
+            </p>
+
+            <button type="button"
+                    id="reset-filters"
+                    class="reset-filters-button">
+                Clear Filters
+            </button>
+
+        </div>
+
+        <noscript>
+            <p>
+                Enable JavaScript to use event search and filtering.
+            </p>
+        </noscript>
+
+    </section>
+
+</div>
+
+{% endblock %}
